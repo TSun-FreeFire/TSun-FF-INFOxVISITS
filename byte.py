@@ -151,19 +151,3 @@ def Encrypt(x):
             y= (x-int(strx))*128
             stry =str(int(y))
             return dec[int(y)]+xxx[int(x)]
-
-
-
-
-
-
-
-
-
-
-
-
-
-print(decrypt_api(b'\xb7C\x1bG\xb8u\x8b\xec\xad\x82\x9c\xa9)\xe3\xde)'.hex()))
-
-print(Encrypt_ID(270279853))

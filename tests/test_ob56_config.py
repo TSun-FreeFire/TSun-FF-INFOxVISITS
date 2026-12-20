@@ -25,3 +25,11 @@ def test_app_defaults_ob56():
     source = (ROOT / "app.py").read_text()
     assert '"OB54"' not in source
     assert "ggpolarbear" not in source
+
+
+def test_ob56_round_trip_and_import():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import byte
+    plain = "08aabbcc1801"
+    assert byte.decrypt_api(byte.encrypt_api(plain)) == plain

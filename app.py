@@ -19,6 +19,7 @@ from flask import Flask, jsonify, render_template
 from gevent.pool import Pool
 
 from byte import encrypt_api, Encrypt_ID
+from next_update import next_update_info
 from google.protobuf import json_format
 
 # Import generated protobuf classes
@@ -72,10 +73,14 @@ def config_info():
         config = fetch_config_sync()
     except ConfigurationError as exc:
         return jsonify({"error": "Local configuration unavailable", "detail": str(exc)}), 503
+    update = next_update_info(config)
     return jsonify({
         "version": config.get("version"),
         "release_version": config.get("RELEASEVERSION"),
-        "next_update": config.get("next_update"),
+        "next_update": update["date"],
+        "next_update_version": update["version"],
+        "next_update_days": update["days_remaining"],
+        "next_update_label": update["label"],
         "owner": config.get("owner"),
     }), 200
 

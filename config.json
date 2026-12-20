@@ -1,7 +1,8 @@
 {
   "version": "1.135.4",
   "RELEASEVERSION": "OB56",
-  "next_update": "",
+  "next_update": "2027-03-17T09:00:00+05:00",
+  "next_update_version": "OB57",
   "owner": "TSun-FreeFire",
   "client_url": {
     "ind": "https://client.ind.freefiremobile.com/",

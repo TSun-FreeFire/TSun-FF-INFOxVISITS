@@ -148,7 +148,7 @@ def get_url(server_name, config):
         base = client_url.get("us", "https://client.us.freefiremobile.com/")
     else:
         # PK and all other regions use the global endpoint
-        base = client_url.get("global", "https://clientbp.ggpolarbear.com/")
+        base = client_url.get("global", "https://clientbp.ppmainecoonghj.com/")
     return base.rstrip("/") + "/GetPlayerPersonalShow"
 
 def parse_basic_protobuf_response(response_data):
@@ -201,7 +201,7 @@ def visit(url, token, uid, data, release_version, index=0):
 
 def send_visits_in_batches(tokens, uid, server_name, config):
     url = get_url(server_name, config)
-    release_version = config.get("RELEASEVERSION", "OB54")
+    release_version = config.get("RELEASEVERSION", "OB56")
     total_success = 0
     total_sent = 0
     first_success_response = None
@@ -289,7 +289,7 @@ def fetch_player_data(uid, server, tokens=None, config=None):
     if config is None:
         config = fetch_config_sync()
     url = get_url(server, config)
-    release_version = config.get("RELEASEVERSION", "OB54")
+    release_version = config.get("RELEASEVERSION", "OB56")
     if not tokens:
         tokens = load_tokens(server)
     if not tokens:

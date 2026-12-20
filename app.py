@@ -19,6 +19,7 @@ from flask import Flask, jsonify, render_template
 from gevent.pool import Pool
 
 from byte import encrypt_api, Encrypt_ID
+from next_update import next_update_info
 from google.protobuf import json_format
 
 # Import generated protobuf classes
@@ -72,10 +73,14 @@ def config_info():
         config = fetch_config_sync()
     except ConfigurationError as exc:
         return jsonify({"error": "Local configuration unavailable", "detail": str(exc)}), 503
+    update = next_update_info(config)
     return jsonify({
         "version": config.get("version"),
         "release_version": config.get("RELEASEVERSION"),
-        "next_update": config.get("next_update"),
+        "next_update": update["date"],
+        "next_update_version": update["version"],
+        "next_update_days": update["days_remaining"],
+        "next_update_label": update["label"],
         "owner": config.get("owner"),
     }), 200
 
@@ -148,7 +153,7 @@ def get_url(server_name, config):
         base = client_url.get("us", "https://client.us.freefiremobile.com/")
     else:
         # PK and all other regions use the global endpoint
-        base = client_url.get("global", "https://clientbp.ggpolarbear.com/")
+        base = client_url.get("global", "https://clientbp.ppmainecoonghj.com/")
     return base.rstrip("/") + "/GetPlayerPersonalShow"
 
 def parse_basic_protobuf_response(response_data):
@@ -201,7 +206,7 @@ def visit(url, token, uid, data, release_version, index=0):
 
 def send_visits_in_batches(tokens, uid, server_name, config):
     url = get_url(server_name, config)
-    release_version = config.get("RELEASEVERSION", "OB54")
+    release_version = config.get("RELEASEVERSION", "OB56")
     total_success = 0
     total_sent = 0
     first_success_response = None
@@ -289,7 +294,7 @@ def fetch_player_data(uid, server, tokens=None, config=None):
     if config is None:
         config = fetch_config_sync()
     url = get_url(server, config)
-    release_version = config.get("RELEASEVERSION", "OB54")
+    release_version = config.get("RELEASEVERSION", "OB56")
     if not tokens:
         tokens = load_tokens(server)
     if not tokens:

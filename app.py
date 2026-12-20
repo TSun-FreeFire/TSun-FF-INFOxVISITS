@@ -8,6 +8,7 @@ monkey.patch_all()
 
 import json
 import logging
+import random
 import ssl
 import sys
 import time
@@ -188,8 +189,8 @@ def visit(url, token, uid, data, release_version, index=0):
         "X-GA": "v1 1",
         "Authorization": f"Bearer {token}",
         "Host": url.replace("https://", "").split("/")[0],
-        "Content-Type": "application/octet-stream",
-        "User-Agent": "Mozilla/5.0 (Linux; Android 15; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.7499.146 Mobile Safari/537.36"
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 9; ASUS_Z01QD Build/PI)"
     }
     try:
         status, body = http_post(url, headers, data)
@@ -314,9 +315,11 @@ def fetch_player_data(uid, server, tokens=None, config=None):
 
     data_bytes = bytes.fromhex(encrypted)
 
-    # Try first 3 tokens
-    max_attempts = 3
-    tokens_to_try = tokens[:max_attempts]
+    # The shared token list is rate-limited (429) on its first entries,
+    # so start from a random point and try more than the first few.
+    shuffled = list(tokens)
+    random.shuffle(shuffled)
+    tokens_to_try = shuffled[:10]
 
     for i, token in enumerate(tokens_to_try):
         if i > 0:
@@ -327,8 +330,8 @@ def fetch_player_data(uid, server, tokens=None, config=None):
             "X-GA": "v1 1",
             "Authorization": f"Bearer {token}",
             "Host": url.replace("https://", "").split("/")[0],
-            "Content-Type": "application/octet-stream",
-            "User-Agent": "Mozilla/5.0 (Linux; Android 15; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.7499.146 Mobile Safari/537.36"
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 9; ASUS_Z01QD Build/PI)"
         }
 
         try:
